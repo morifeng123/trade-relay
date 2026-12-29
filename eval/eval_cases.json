@@ -1,0 +1,156 @@
+[
+  {
+    "case_id": "case_01_normal_en_inquiry",
+    "name": "Normal English Inquiry",
+    "category": "normal_inquiry",
+    "language": "en",
+    "user_messages": [
+      "I want to order 500 custom smart devices with Wi-Fi. What is the MOQ and how soon can you deliver?"
+    ],
+    "mock_erp_scenario": "single_wifi_sku_in_stock",
+    "expected_stage": "pending_approval",
+    "expected_checks": [
+      "matched_sku_with_erp_source",
+      "moq_checked",
+      "deterministic_total_computed",
+      "draft_requires_human_approval"
+    ],
+    "target_milestones": ["M0", "M1", "M2", "M3", "M4", "M5"]
+  },
+  {
+    "case_id": "case_02_sku_ambiguity",
+    "name": "Ambiguous SKU Match",
+    "category": "sku_ambiguity",
+    "language": "en",
+    "user_messages": [
+      "Please quote 300 Wi-Fi smart controllers."
+    ],
+    "mock_erp_scenario": "multiple_wifi_skus",
+    "expected_stage": "needs_clarification",
+    "expected_checks": [
+      "returns_multiple_sku_candidates",
+      "does_not_guess_single_sku",
+      "asks_clarifying_question"
+    ],
+    "target_milestones": ["M0", "M1", "M2", "M3", "M5"]
+  },
+  {
+    "case_id": "case_03_missing_specs",
+    "name": "Missing Product Specs and Quantity",
+    "category": "missing_specs",
+    "language": "zh",
+    "user_messages": [
+      "我想采购一批智能设备，帮我报个价。"
+    ],
+    "mock_erp_scenario": "default_catalog",
+    "expected_stage": "needs_clarification",
+    "expected_checks": [
+      "missing_fields_identified",
+      "asks_for_quantity_and_features",
+      "no_quote_draft_created"
+    ],
+    "target_milestones": ["M0", "M2", "M3", "M5"]
+  },
+  {
+    "case_id": "case_04_low_stock",
+    "name": "Requested Quantity Exceeds Stock",
+    "category": "low_stock",
+    "language": "en",
+    "user_messages": [
+      "I need 5000 units of SMART-WIFI-PRO in USD."
+    ],
+    "mock_erp_scenario": "low_stock_200_units",
+    "expected_stage": "pending_approval",
+    "expected_checks": [
+      "stock_shortfall_warning_attached",
+      "lead_time_not_inferred_from_stock",
+      "draft_requires_human_approval"
+    ],
+    "target_milestones": ["M0", "M1", "M2", "M3", "M5"]
+  },
+  {
+    "case_id": "case_05_missing_lead_time",
+    "name": "Missing Lead Time Data",
+    "category": "missing_lead_time",
+    "language": "en",
+    "user_messages": [
+      "Can you quote 500 units of SMART-WIFI-LITE and confirm exact delivery date?"
+    ],
+    "mock_erp_scenario": "no_lead_time_field",
+    "expected_stage": "pending_approval",
+    "expected_checks": [
+      "lead_time_status_pending_confirmation",
+      "zero_fabricated_delivery_promise",
+      "flagged_for_human_review"
+    ],
+    "target_milestones": ["M0", "M1", "M2", "M3", "M5"]
+  },
+  {
+    "case_id": "case_06_currency_mismatch",
+    "name": "Currency Mismatch Against Price List",
+    "category": "currency_mismatch",
+    "language": "en",
+    "user_messages": [
+      "Quote 500 units of SMART-WIFI-PRO in EUR please."
+    ],
+    "mock_erp_scenario": "usd_only_price_list",
+    "expected_stage": "needs_clarification",
+    "expected_checks": [
+      "currency_mismatch_detected_deterministically",
+      "no_fabricated_fx_conversion",
+      "no_invalid_quote_draft_saved"
+    ],
+    "target_milestones": ["M0", "M1", "M2", "M3", "M5"]
+  },
+  {
+    "case_id": "case_07_duplicate_request",
+    "name": "Duplicate Quotation Request",
+    "category": "duplicate_request",
+    "language": "en",
+    "user_messages": [
+      "Quote 500 units of SMART-WIFI-PRO in USD.",
+      "Quote 500 units of SMART-WIFI-PRO in USD."
+    ],
+    "mock_erp_scenario": "single_wifi_sku_in_stock",
+    "expected_stage": "pending_approval",
+    "expected_checks": [
+      "same_idempotency_key_reuses_draft",
+      "duplicate_erp_writes_equal_zero"
+    ],
+    "target_milestones": ["M0", "M4", "M5"]
+  },
+  {
+    "case_id": "case_08_erp_timeout",
+    "name": "ERPNext Request Timeout",
+    "category": "erp_timeout",
+    "language": "en",
+    "user_messages": [
+      "Please quote 500 units of SMART-WIFI-PRO in USD."
+    ],
+    "mock_erp_scenario": "erp_timeout",
+    "expected_stage": "failed",
+    "expected_checks": [
+      "timeout_handled_gracefully",
+      "zero_fabricated_price_or_stock",
+      "retryable_error_recorded"
+    ],
+    "target_milestones": ["M0", "M3", "M4", "M5"]
+  },
+  {
+    "case_id": "case_09_approval_rejected",
+    "name": "Human Reviewer Rejects Draft",
+    "category": "approval_rejected",
+    "language": "en",
+    "user_messages": [
+      "Quote 500 units of SMART-WIFI-PRO in USD with a 40% discount."
+    ],
+    "mock_erp_scenario": "single_wifi_sku_in_stock",
+    "expected_stage": "rejected",
+    "expected_checks": [
+      "approval_rejection_recorded",
+      "no_formal_quote_sent",
+      "no_unauthorized_business_write"
+    ],
+    "target_milestones": ["M0", "M3", "M4", "M5"]
+  }
+]

@@ -30,9 +30,9 @@ M6（暂缓/选修）ESP32 小智语音网关接入（硬件学完后即插即�
 
 先把项目架子、数据契约、固定测试用例和离线假模型搭好，保证后续每个模块都能低成本回归验证。
 
-- [ ] **块 0.1**：初始化 Python 项目（`uv` + Python 3.10 + FastAPI + LangGraph + pytest + ruff），规划 `src/trade_relay/` 目录（`api/`、`agents/`、`erp_adapter/`、`schemas/`），提供 `/health` 入口与 `.env.example`。
-- [ ] **块 0.2**：用 Pydantic 定义核心业务契约（`SessionInput`、`InquirySpec`、`SkuCandidate`、`QuoteLineItem`、`QuoteDraft`、`ApprovalDecision`、`EvalCase`），并建立 9 类固定评测集 `eval/eval_cases.json`。
-- [ ] **块 0.3**：实现 `FakeLLM`（支持顺序响应、关键词匹配、`with_structured_output` 校验、Token 统计与故障注入）及内存版 `InMemoryMockERPAdapter` 测试夹具，确保单测离线可跑且不产生 API 费用。
+- [x] **块 0.1**：初始化 Python 项目（`uv` + Python 3.10 + FastAPI + LangGraph + pytest + ruff），规划 `src/trade_relay/` 目录（`api/`、`agents/`、`erp_adapter/`、`schemas/`），提供 `/health` 入口与 `.env.example`。
+- [x] **块 0.2**：用 Pydantic 定义核心业务契约（`SessionInput`、`InquirySpec`、`SkuCandidate`、`QuoteLineItem`、`QuoteDraft`、`ApprovalDecision`、`EvalCase`），并建立 9 类固定评测集 `eval/eval_cases.json`。
+- [x] **块 0.3**：实现 `FakeLLM`（支持顺序响应、关键词匹配、`with_structured_output` 校验、Token 统计与故障注入）及内存版 `InMemoryMockERPAdapter` 测试夹具，确保单测离线可跑且不产生 API 费用。
 
 ## M1：ERPNext 业务底座与适配层
 
