@@ -38,10 +38,10 @@ M6（暂缓/选修）ESP32 小智语音网关接入（硬件学完后即插即�
 
 做出真实可用的企业数据源，并把 ERP API 隔离在纯 Python 适配层中（不掺杂任何 LLM 逻辑）。
 
-- [ ] **块 1.1**：用 Docker Compose 部署本地 ERPNext，配置最小权限 API Key / Secret，理清 Frappe DocType 与权限模型。
-- [ ] **块 1.2**：录入外贸测试数据：`Item`（含相似 SKU、不同 MOQ）、`Item Price`（含多币种 / 缺价格）、`Stock`（含库存不足）、`Customer / Lead`；刻意留空部分交期字段。
-- [ ] **块 1.3**：封装 `erp_adapter` 实现 `ERPAdapterProtocol`：查商品、查价目表、查库存、创建 `Draft` 报价单 4 个纯 Python 函数。
-- [ ] **块 1.4**：为 `erp_adapter` 补齐单元测试，验证字段映射与**库存 ≠ 交期**原则（无交期显式返回 `None`）。
+- [x] **块 1.1**：用 Docker Compose 部署本地 ERPNext，配置最小权限 API Key / Secret，理清 Frappe DocType 与权限模型。
+- [x] **块 1.2**：录入外贸测试数据：`Item`（含相似 SKU、不同 MOQ）、`Item Price`（含多币种 / 缺价格）、`Stock`（含库存不足）、`Customer / Lead`；刻意留空部分交期字段。
+- [x] **块 1.3**：封装 `erp_adapter` 实现 `ERPAdapterProtocol`：查商品、查价目表、查库存、创建 `Draft` 报价单 4 个纯 Python 函数。
+- [x] **块 1.4**：为 `erp_adapter` 补齐单元测试，验证字段映射与**库存 ≠ 交期**原则（无交期显式返回 `None`）。
 - **参考资料**：[ERPNext 源码](https://github.com/frappe/erpnext) ｜ [报价单文档](https://docs.frappe.io/erpnext/quotation) ｜ [产品价格](https://docs.frappe.io/erpnext/item-price) ｜ [库存报表](https://docs.frappe.io/erpnext/stock-level-report)
 
 ## M2：LangGraph 入门与单 Agent 基线
